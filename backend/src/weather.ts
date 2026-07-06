@@ -181,10 +181,49 @@ export class SingaporeWeatherClient {
   ) {}
 
   async getCurrentWeather(latitude: number, longitude: number): Promise<WeatherSnapshot> {
-    const forecastPayload = await this.fetchLatestForecastPayload().catch(() => null);
-    return forecastPayload
+    // Fetch sequentially with a small delay between each call to avoid HTTP 429
+    // from data.gov.sg rate limits when many requests hit the same host at once.
+    const fetch = async <T>(fn: () => Promise<T>): Promise<T | null> => {
+      try {
+        const result = await fn();
+        await sleep(700);
+        return result;
+      } catch {
+        return null;
+      }
+    };
+
+    const forecastPayload = await fetch(() => this.fetchLatestForecastPayload());
+    const base = forecastPayload
       ? this.snapshotFromPayload(forecastPayload, latitude, longitude)
       : this.emptyForecastSnapshot();
+
+    const temperature   = await fetch(() => this.fetchNearestReading('air-temperature', latitude, longitude));
+    const humidity      = await fetch(() => this.fetchNearestReading('relative-humidity', latitude, longitude));
+    const rainfall      = await fetch(() => this.fetchNearestReading('rainfall', latitude, longitude));
+    const windSpeed     = await fetch(() => this.fetchNearestReading('wind-speed', latitude, longitude));
+    const windDirection = await fetch(() => this.fetchNearestReading('wind-direction', latitude, longitude));
+    const uv            = await fetch(() => this.fetchUvIndex());
+    const airQuality    = await fetch(() => this.fetchAirQuality(latitude, longitude));
+    const twentyFourHour = await fetch(() => this.fetchTwentyFourHourForecast(latitude, longitude));
+    const fourDay       = await fetch(() => this.fetchFourDayForecast());
+
+    return {
+      ...base,
+      temperature_c: temperature?.value ?? null,
+      humidity_percent: humidity?.value ?? null,
+      rainfall_mm: rainfall?.value ?? null,
+      wind_speed_knots: windSpeed?.value ?? null,
+      wind_direction_degrees: windDirection?.value ?? null,
+      uv_index: uv?.value ?? null,
+      psi_twenty_four_hourly: airQuality?.psi ?? null,
+      pm25_one_hourly: airQuality?.pm25 ?? null,
+      air_quality_region: airQuality?.region ?? null,
+      forecast_low_c: twentyFourHour?.low ?? null,
+      forecast_high_c: twentyFourHour?.high ?? null,
+      forecast_periods: twentyFourHour?.periods ?? base.forecast_periods,
+      daily_forecast: fourDay?.days ?? base.daily_forecast,
+    };
   }
 
   async fetchLatestForecastPayload(): Promise<ForecastPayload> {
@@ -256,10 +295,9 @@ export class SingaporeWeatherClient {
     region: string | null;
     timestamp: string | null;
   }> {
-    const [psiPayload, pm25Payload] = await Promise.all([
-      this.fetchJson<PsiPayload>(`${this.apiBaseUrl()}/v2/real-time/api/psi`),
-      this.fetchJson<PsiPayload>(`${this.apiBaseUrl()}/v2/real-time/api/pm25`),
-    ]);
+    const psiPayload = await this.fetchJson<PsiPayload>(`${this.apiBaseUrl()}/v2/real-time/api/psi`);
+    await sleep(500);
+    const pm25Payload = await this.fetchJson<PsiPayload>(`${this.apiBaseUrl()}/v2/real-time/api/pm25`);
     for (const payload of [psiPayload, pm25Payload]) {
       if (payload.code !== undefined && payload.code !== 0) {
         throw new WeatherProviderError(
@@ -341,7 +379,7 @@ export class SingaporeWeatherClient {
     return 'https://api.data.gov.sg';
   }
 
-  private async fetchJson<T>(url: string): Promise<T> {
+  private async fetchJson<T>(url: string, retryOn429 = true): Promise<T> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.options.timeoutMs ?? 8000);
 
@@ -357,6 +395,11 @@ export class SingaporeWeatherClient {
 
       if (!response.ok) {
         if (response.status === 429) {
+          if (retryOn429) {
+            clearTimeout(timeout);
+            await sleep(3000);
+            return this.fetchJson<T>(url, false);
+          }
           throw new WeatherProviderError('Weather provider rate limit reached (HTTP 429)');
         }
         if (response.status === 401 || response.status === 403) {
@@ -559,6 +602,10 @@ function valueForRegion(
   return numberOrNull(values[region]);
 }
 
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 function defaultRegions(): RegionMetadata[] {
   return [

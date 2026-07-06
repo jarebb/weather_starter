@@ -1,3 +1,5 @@
+@import 'leaflet/dist/leaflet.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,4 +42,442 @@ input:focus-visible {
 
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.leaflet-container { border-radius: inherit; }
+
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a { color: rgba(255, 255, 255, 0.7) !important; }
+
+/* ── Midnight Obsidian theme ───────────────────────────────────────── */
+[data-theme="midnight-obsidian"] body {
+  background: #0d0d0d;
+  background-attachment: fixed;
+}
+
+[data-theme="midnight-obsidian"] {
+  /* Recolour text hierarchy to white on dark */
+  --mo-text: #f0f0f0;
+  --mo-text-dim: rgba(240, 240, 240, 0.65);
+  --mo-text-muted: rgba(240, 240, 240, 0.4);
+  --mo-accent: #00e5ff;
+  --mo-surface: rgba(30, 32, 38, 0.92);
+  --mo-surface-hover: rgba(40, 43, 52, 0.95);
+  --mo-border: rgba(0, 229, 255, 0.18);
+  --mo-border-strong: rgba(0, 229, 255, 0.45);
+  --mo-selected-bg: rgba(0, 229, 255, 0.12);
+}
+
+/* Sidebar */
+[data-theme="midnight-obsidian"] aside {
+  background: rgba(10, 10, 12, 0.96) !important;
+  border-right-color: rgba(0, 229, 255, 0.1) !important;
+}
+
+/* All glass cards / panels */
+[data-theme="midnight-obsidian"] .bg-white\/\[0\.08\],
+[data-theme="midnight-obsidian"] .bg-white\/\[0\.07\],
+[data-theme="midnight-obsidian"] .bg-white\/\[0\.06\],
+[data-theme="midnight-obsidian"] .bg-white\/\[0\.04\] {
+  background: var(--mo-surface) !important;
+}
+
+[data-theme="midnight-obsidian"] .hover\:bg-white\/\[0\.12\]:hover,
+[data-theme="midnight-obsidian"] .hover\:bg-white\/\[0\.14\]:hover {
+  background: var(--mo-surface-hover) !important;
+}
+
+/* Selected sidebar card */
+[data-theme="midnight-obsidian"] .bg-white\/20 {
+  background: var(--mo-selected-bg) !important;
+}
+[data-theme="midnight-obsidian"] .hover\:bg-white\/10:hover,
+[data-theme="midnight-obsidian"] .hover\:bg-white\/20:hover {
+  background: rgba(0, 229, 255, 0.08) !important;
+}
+
+/* Borders */
+[data-theme="midnight-obsidian"] .border-white\/10,
+[data-theme="midnight-obsidian"] .border-white\/5 {
+  border-color: var(--mo-border) !important;
+}
+[data-theme="midnight-obsidian"] .border-white\/15 {
+  border-color: var(--mo-border) !important;
+}
+[data-theme="midnight-obsidian"] .border-white\/30 {
+  border-color: var(--mo-border-strong) !important;
+}
+
+/* Remove border-radius on cards to get sharp corners */
+[data-theme="midnight-obsidian"] .rounded-2xl {
+  border-radius: 4px !important;
+}
+[data-theme="midnight-obsidian"] .rounded-xl {
+  border-radius: 3px !important;
+}
+[data-theme="midnight-obsidian"] .rounded-lg {
+  border-radius: 3px !important;
+}
+[data-theme="midnight-obsidian"] .rounded-full {
+  border-radius: 3px !important;
+}
+[data-theme="midnight-obsidian"] .rounded-md {
+  border-radius: 2px !important;
+}
+
+/* Accent color on key labels and icons */
+[data-theme="midnight-obsidian"] .text-white\/60,
+[data-theme="midnight-obsidian"] .text-white\/55,
+[data-theme="midnight-obsidian"] .text-white\/50 {
+  color: var(--mo-accent) !important;
+  opacity: 0.75;
+}
+
+/* Temperature number — make it pop with bold weight */
+[data-theme="midnight-obsidian"] .font-extralight {
+  font-weight: 400 !important;
+}
+[data-theme="midnight-obsidian"] .font-light {
+  font-weight: 400 !important;
+}
+
+/* Scrollbar tint */
+[data-theme="midnight-obsidian"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.2);
+}
+
+/* Search input */
+[data-theme="midnight-obsidian"] input[type="text"] {
+  background: rgba(20, 22, 28, 0.9) !important;
+  border-color: var(--mo-border) !important;
+  color: var(--mo-text) !important;
+}
+[data-theme="midnight-obsidian"] input[type="text"]::placeholder {
+  color: rgba(0, 229, 255, 0.35) !important;
+}
+
+/* Focus ring */
+[data-theme="midnight-obsidian"] button:focus-visible,
+[data-theme="midnight-obsidian"] input:focus-visible {
+  --tw-ring-color: rgba(0, 229, 255, 0.5) !important;
+}
+
+/* ── Solar Flare theme ─────────────────────────────────────────────── */
+[data-theme="solar-flare"] body {
+  background:
+    radial-gradient(110% 75% at 65% 0%, rgba(255, 200, 80, 0.22) 0%, transparent 55%),
+    radial-gradient(80% 65% at 5% 100%, rgba(180, 40, 20, 0.45) 0%, transparent 60%),
+    linear-gradient(165deg, #c45c1a 0%, #a83a10 30%, #7a2008 65%, #4d1004 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+[data-theme="solar-flare"] {
+  --sf-accent: #ffb347;
+  --sf-accent-dim: rgba(255, 179, 71, 0.6);
+  --sf-surface: rgba(90, 25, 5, 0.55);
+  --sf-surface-hover: rgba(110, 35, 8, 0.68);
+  --sf-border: rgba(255, 160, 40, 0.2);
+  --sf-border-strong: rgba(255, 160, 40, 0.5);
+  --sf-selected-bg: rgba(255, 140, 20, 0.18);
+}
+
+/* Sidebar */
+[data-theme="solar-flare"] aside {
+  background: rgba(50, 12, 2, 0.88) !important;
+  border-right-color: rgba(255, 140, 40, 0.12) !important;
+}
+
+/* Glass cards / panels */
+[data-theme="solar-flare"] .bg-white\/\[0\.08\],
+[data-theme="solar-flare"] .bg-white\/\[0\.07\],
+[data-theme="solar-flare"] .bg-white\/\[0\.06\],
+[data-theme="solar-flare"] .bg-white\/\[0\.04\] {
+  background: var(--sf-surface) !important;
+}
+
+[data-theme="solar-flare"] .hover\:bg-white\/\[0\.12\]:hover,
+[data-theme="solar-flare"] .hover\:bg-white\/\[0\.14\]:hover {
+  background: var(--sf-surface-hover) !important;
+}
+
+/* Selected sidebar card */
+[data-theme="solar-flare"] .bg-white\/20 {
+  background: var(--sf-selected-bg) !important;
+}
+[data-theme="solar-flare"] .hover\:bg-white\/10:hover,
+[data-theme="solar-flare"] .hover\:bg-white\/20:hover {
+  background: rgba(255, 140, 20, 0.1) !important;
+}
+
+/* Borders */
+[data-theme="solar-flare"] .border-white\/10,
+[data-theme="solar-flare"] .border-white\/5 {
+  border-color: var(--sf-border) !important;
+}
+[data-theme="solar-flare"] .border-white\/15 {
+  border-color: var(--sf-border) !important;
+}
+[data-theme="solar-flare"] .border-white\/30 {
+  border-color: var(--sf-border-strong) !important;
+}
+
+/* Dim text → warm amber accent */
+[data-theme="solar-flare"] .text-white\/60,
+[data-theme="solar-flare"] .text-white\/55,
+[data-theme="solar-flare"] .text-white\/50 {
+  color: var(--sf-accent-dim) !important;
+}
+
+/* Temperature — bold display weight */
+[data-theme="solar-flare"] .font-extralight {
+  font-weight: 600 !important;
+}
+[data-theme="solar-flare"] .font-light {
+  font-weight: 500 !important;
+}
+
+/* Scrollbar */
+[data-theme="solar-flare"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 140, 40, 0.25);
+}
+
+/* Search input */
+[data-theme="solar-flare"] input[type="text"] {
+  background: rgba(60, 15, 3, 0.75) !important;
+  border-color: var(--sf-border) !important;
+  color: #fff !important;
+}
+[data-theme="solar-flare"] input[type="text"]::placeholder {
+  color: rgba(255, 179, 71, 0.4) !important;
+}
+
+/* Focus ring */
+[data-theme="solar-flare"] button:focus-visible,
+[data-theme="solar-flare"] input:focus-visible {
+  --tw-ring-color: rgba(255, 179, 71, 0.55) !important;
+}
+
+/* ── Forest Canopy theme ───────────────────────────────────────────── */
+[data-theme="forest-canopy"] body {
+  background:
+    radial-gradient(110% 70% at 60% 0%, rgba(100, 200, 80, 0.14) 0%, transparent 55%),
+    radial-gradient(80% 60% at 5% 100%, rgba(10, 60, 20, 0.6) 0%, transparent 60%),
+    linear-gradient(165deg, #1e4a28 0%, #163820 35%, #0e2a18 65%, #091a0f 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+[data-theme="forest-canopy"] {
+  --fc-accent: #6ee87a;
+  --fc-accent-dim: rgba(110, 232, 122, 0.6);
+  --fc-surface: rgba(10, 40, 18, 0.55);
+  --fc-surface-hover: rgba(18, 55, 25, 0.68);
+  --fc-border: rgba(80, 200, 100, 0.18);
+  --fc-border-strong: rgba(80, 200, 100, 0.45);
+  --fc-selected-bg: rgba(70, 180, 90, 0.16);
+}
+
+/* Sidebar */
+[data-theme="forest-canopy"] aside {
+  background: rgba(6, 24, 10, 0.9) !important;
+  border-right-color: rgba(80, 200, 100, 0.1) !important;
+}
+
+/* Glass cards / panels */
+[data-theme="forest-canopy"] .bg-white\/\[0\.08\],
+[data-theme="forest-canopy"] .bg-white\/\[0\.07\],
+[data-theme="forest-canopy"] .bg-white\/\[0\.06\],
+[data-theme="forest-canopy"] .bg-white\/\[0\.04\] {
+  background: var(--fc-surface) !important;
+}
+
+[data-theme="forest-canopy"] .hover\:bg-white\/\[0\.12\]:hover,
+[data-theme="forest-canopy"] .hover\:bg-white\/\[0\.14\]:hover {
+  background: var(--fc-surface-hover) !important;
+}
+
+/* Selected sidebar card */
+[data-theme="forest-canopy"] .bg-white\/20 {
+  background: var(--fc-selected-bg) !important;
+}
+[data-theme="forest-canopy"] .hover\:bg-white\/10:hover,
+[data-theme="forest-canopy"] .hover\:bg-white\/20:hover {
+  background: rgba(70, 180, 90, 0.1) !important;
+}
+
+/* Borders */
+[data-theme="forest-canopy"] .border-white\/10,
+[data-theme="forest-canopy"] .border-white\/5 {
+  border-color: var(--fc-border) !important;
+}
+[data-theme="forest-canopy"] .border-white\/15 {
+  border-color: var(--fc-border) !important;
+}
+[data-theme="forest-canopy"] .border-white\/30 {
+  border-color: var(--fc-border-strong) !important;
+}
+
+/* Dim text → lime-green accent */
+[data-theme="forest-canopy"] .text-white\/60,
+[data-theme="forest-canopy"] .text-white\/55,
+[data-theme="forest-canopy"] .text-white\/50 {
+  color: var(--fc-accent-dim) !important;
+}
+
+/* Typography — humanist feel, medium weight */
+[data-theme="forest-canopy"] .font-extralight {
+  font-weight: 300 !important;
+}
+[data-theme="forest-canopy"] .font-light {
+  font-weight: 400 !important;
+}
+
+/* Scrollbar */
+[data-theme="forest-canopy"] ::-webkit-scrollbar-thumb {
+  background: rgba(80, 200, 100, 0.2);
+}
+
+/* Search input */
+[data-theme="forest-canopy"] input[type="text"] {
+  background: rgba(8, 30, 14, 0.75) !important;
+  border-color: var(--fc-border) !important;
+  color: #fff !important;
+}
+[data-theme="forest-canopy"] input[type="text"]::placeholder {
+  color: rgba(110, 232, 122, 0.38) !important;
+}
+
+/* Focus ring */
+[data-theme="forest-canopy"] button:focus-visible,
+[data-theme="forest-canopy"] input:focus-visible {
+  --tw-ring-color: rgba(110, 232, 122, 0.5) !important;
+}
+
+/* ── Desert Sand theme ─────────────────────────────────────────────── */
+[data-theme="desert-sand"] body {
+  background:
+    radial-gradient(120% 70% at 70% 0%, rgba(255, 220, 160, 0.5) 0%, transparent 55%),
+    radial-gradient(80% 60% at 5% 100%, rgba(180, 100, 50, 0.3) 0%, transparent 60%),
+    linear-gradient(165deg, #e8d5b0 0%, #dcc49a 35%, #cead80 65%, #bf9a6a 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+[data-theme="desert-sand"] body {
+  color: #3a2a14;
+}
+
+[data-theme="desert-sand"] {
+  --ds-text: #3a2a14;
+  --ds-text-dim: rgba(58, 42, 20, 0.65);
+  --ds-text-muted: rgba(58, 42, 20, 0.45);
+  --ds-accent: #8b4513;
+  --ds-surface: rgba(255, 248, 235, 0.72);
+  --ds-surface-hover: rgba(255, 245, 220, 0.88);
+  --ds-border: rgba(140, 90, 30, 0.2);
+  --ds-border-strong: rgba(140, 90, 30, 0.45);
+  --ds-selected-bg: rgba(139, 69, 19, 0.12);
+}
+
+/* Sidebar */
+[data-theme="desert-sand"] aside {
+  background: rgba(240, 225, 195, 0.9) !important;
+  border-right-color: rgba(140, 90, 30, 0.15) !important;
+}
+
+/* Glass cards / panels → opaque off-white with warm shadow */
+[data-theme="desert-sand"] .bg-white\/\[0\.08\],
+[data-theme="desert-sand"] .bg-white\/\[0\.07\],
+[data-theme="desert-sand"] .bg-white\/\[0\.06\],
+[data-theme="desert-sand"] .bg-white\/\[0\.04\] {
+  background: var(--ds-surface) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 2px 12px rgba(100, 60, 10, 0.1) !important;
+}
+
+[data-theme="desert-sand"] .hover\:bg-white\/\[0\.12\]:hover,
+[data-theme="desert-sand"] .hover\:bg-white\/\[0\.14\]:hover {
+  background: var(--ds-surface-hover) !important;
+}
+
+/* Selected sidebar card */
+[data-theme="desert-sand"] .bg-white\/20 {
+  background: var(--ds-selected-bg) !important;
+}
+[data-theme="desert-sand"] .hover\:bg-white\/10:hover,
+[data-theme="desert-sand"] .hover\:bg-white\/20:hover {
+  background: rgba(139, 69, 19, 0.08) !important;
+}
+
+/* Borders */
+[data-theme="desert-sand"] .border-white\/10,
+[data-theme="desert-sand"] .border-white\/5 {
+  border-color: var(--ds-border) !important;
+}
+[data-theme="desert-sand"] .border-white\/15 {
+  border-color: var(--ds-border) !important;
+}
+[data-theme="desert-sand"] .border-white\/30 {
+  border-color: var(--ds-border-strong) !important;
+}
+
+/* Remap all white text to dark brown */
+[data-theme="desert-sand"] .text-white {
+  color: var(--ds-text) !important;
+}
+[data-theme="desert-sand"] .text-white\/95,
+[data-theme="desert-sand"] .text-white\/90,
+[data-theme="desert-sand"] .text-white\/85,
+[data-theme="desert-sand"] .text-white\/80 {
+  color: var(--ds-text) !important;
+}
+[data-theme="desert-sand"] .text-white\/75,
+[data-theme="desert-sand"] .text-white\/70,
+[data-theme="desert-sand"] .text-white\/65 {
+  color: var(--ds-text-dim) !important;
+}
+[data-theme="desert-sand"] .text-white\/60,
+[data-theme="desert-sand"] .text-white\/55,
+[data-theme="desert-sand"] .text-white\/50,
+[data-theme="desert-sand"] .text-white\/40 {
+  color: var(--ds-text-muted) !important;
+}
+
+/* Typography — serif-flavored display headings, spacious feel */
+[data-theme="desert-sand"] .font-extralight {
+  font-weight: 300 !important;
+}
+[data-theme="desert-sand"] .font-light {
+  font-weight: 400 !important;
+}
+
+/* Scrollbar */
+[data-theme="desert-sand"] ::-webkit-scrollbar-thumb {
+  background: rgba(140, 90, 30, 0.22);
+}
+
+/* Search input */
+[data-theme="desert-sand"] input[type="text"] {
+  background: rgba(255, 248, 235, 0.85) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-text) !important;
+}
+[data-theme="desert-sand"] input[type="text"]::placeholder {
+  color: rgba(58, 42, 20, 0.35) !important;
+}
+
+/* ThemeSelector button — needs dark text on light bg */
+[data-theme="desert-sand"] .text-white\/85 {
+  color: var(--ds-text) !important;
+}
+
+/* Focus ring */
+[data-theme="desert-sand"] button:focus-visible,
+[data-theme="desert-sand"] input:focus-visible {
+  --tw-ring-color: rgba(139, 69, 19, 0.45) !important;
 }
